@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پروفایل APN آیفون - تنظیمات اپراتور</title>
+<meta name="description" content="ساخت پروفایل APN آیفون برای اپراتورهای ایرانی در چند ثانیه">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --bg-elevated: #ffffff;
+    --text: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-tertiary: #86868b;
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --accent-active: #0060c0;
+    --accent-soft: rgba(0, 113, 227, 0.1);
+    --border: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.12);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.18);
+    --success: #34c759;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    --font: 'Vazirmatn', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --bg-elevated: #1c1c1e;
+      --text: #f5f5f7;
+      --text-secondary: #98989d;
+      --text-tertiary: #6e6e73;
+      --accent: #0a84ff;
+      --accent-hover: #339cff;
+      --accent-active: #0069d3;
+      --accent-soft: rgba(10, 132, 255, 0.16);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --glass-bg: rgba(28, 28, 30, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, var(--accent-soft), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  img, svg { display: block; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 5vw, 32px);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: clamp(56px, 10vw, 96px) 0 clamp(32px, 6vw, 48px);
+    text-align: center;
+    animation: fade-up 0.7s ease both;
+  }
+
+  .hero-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, var(--accent), #5ac8fa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+  }
+
+  .hero-icon svg { width: 36px; height: 36px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    color: var(--text);
+  }
+
+  .hero p {
+    font-size: clamp(16px, 2.2vw, 19px);
+    color: var(--text-secondary);
+    max-width: 520px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+
+  /* ---------- Main card ---------- */
+  .card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: clamp(28px, 5vw, 44px);
+    animation: fade-up 0.7s ease 0.1s both;
+  }
+
+  .card-header { margin-bottom: 28px; text-align: center; }
+
+  .card-header h2 {
+    font-size: clamp(20px, 3vw, 24px);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .card-header p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .field { margin-bottom: 24px; }
+
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .select-shell {
+    position: relative;
+  }
+
+  .select-shell::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    background: var(--accent-soft);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .select-shell::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 2px;
+    box-shadow: 8px 0 0 -2px var(--accent), 8px -3px 0 -2px var(--accent);
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  select#apn {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    background-color: var(--bg-elevated);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 48px 16px 44px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%236e6e73' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 18px center;
+    background-size: 13px;
+  }
+
+  select#apn:hover {
+    border-color: var(--border-strong);
+  }
+
+  select#apn:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .help-text {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  button[type="submit"] {
+    width: 100%;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 17px 24px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px -6px var(--accent-soft), 0 1px 2px rgba(0,0,0,0.06);
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  button[type="submit"]:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px -8px rgba(0, 113, 227, 0.35);
+  }
+
+  button[type="submit"]:active {
+    background: var(--accent-active);
+    transform: translateY(0) scale(0.99);
+    box-shadow: 0 4px 12px -4px rgba(0, 113, 227, 0.3);
+  }
+
+  button[type="submit"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.35) 0%, transparent 60%);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+
+  button[type="submit"]:active::after {
+    opacity: 1;
+    transform: scale(1.4);
+    transition: 0s;
+  }
+
+  .btn-icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .feedback {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(52, 199, 89, 0.1);
+    color: #248a3d;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-6px);
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.35s ease, margin-top 0.35s ease;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .feedback { color: #30d158; }
+  }
+
+  .feedback.show {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 80px;
+    margin-top: 18px;
+  }
+
+  .feedback svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* ---------- Info section ---------- */
+  .info {
+    padding: clamp(56px, 8vw, 88px) 0 clamp(24px, 5vw, 40px);
+  }
+
+  .info-heading {
+    text-align: center;
+    font-size: clamp(22px, 3.5vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0 0 40px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .info-grid { grid-template-columns: 1fr; }
+  }
+
+  .info-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 26px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+
+  .info-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .info-card-icon svg { width: 22px; height: 22px; color: var(--accent); stroke: var(--accent); }
+
+  .info-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .info-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 40px 0 56px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+  }
+
+  footer .credit {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    margin: 0 0 6px;
+  }
+
+  footer .credit a {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  footer .disclaimer {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    max-width: 480px;
+    margin: 12px auto 0;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+          <path d="M11 18h2"></path>
+        </svg>
+      </div>
+      <span class="eyebrow">ابزار پیکربندی سلولار</span>
+      <h1>پروفایل APN آیفون</h1>
+      <p>اپراتور خود را انتخاب کنید و در چند ثانیه پروفایل تنظیمات اینترنت همراه را برای آیفون خود بسازید.</p>
+    </section>
+
+    <!-- Main generator card -->
+    <section class="card" aria-labelledby="generator-title">
+      <div class="card-header">
+        <h2 id="generator-title">ساخت پروفایل</h2>
+        <p>اپراتور خط خود را از فهرست زیر انتخاب کنید</p>
+      </div>
+
+      <form id="config-form" novalidate>
+        <div class="field">
+          <label for="apn">اپراتور</label>
+          <div class="select-shell">
+            <select id="apn" class="form-select" required aria-describedby="apn-help">
+              <option value="mcinet">Hamrah Aval (همراه اول)</option>
+              <option value="mtnirancell">Irancell (ایرانسل)</option>
+              <option value="RighTel">Rightel (رایتل)</option>
+              <option value="ApTel">Aptel (آپتل)</option>
+              <option value="samantel">Samantel (سامانتل)</option>
+              <option value="shatelmobile">Shatel Mobile (شاتل موبایل)</option>
+            </select>
+          </div>
+          <div class="help-text" id="apn-help">پروفایل بر اساس اپراتور انتخابی شما ساخته می‌شود</div>
+        </div>
+
+        <button type="submit">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v13"></path>
+            <path d="m6 11 6 6 6-6"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+          <span>ساخت پروفایل</span>
+        </button>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+          <span>پروفایل با موفقیت دانلود شد</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Information section -->
+    <section class="info">
+      <h2 class="info-heading">قبل از شروع بدانید</h2>
+      <div class="info-grid">
+        <article class="info-card">
+          <div class="info-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 16v-5"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+          </div>
+          <h3>نام نقطه دسترسی (APN) چیست؟</h3>
+          <p>APN دروازه‌ای بین شبکه سلولار و اینترنت عمومی است. هر اپراتور تنظیمات APN مخصوص به خود را دارد که برای اتصال داده لازم است.</p>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16v16H4z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <h3>نحوه نصب</h3>
+          <p>اپراتور خود را انتخاب کرده و روی «ساخت پروفایل» بزنید. فایل mobileconfig. دانلود شده را باز کرده و طبق راهنمای آیفون نصب را تکمیل کنید.</p>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+              <path d="M11 18h2"></path>
+            </svg>
+          </div>
+          <h3>دستگاه‌های سازگار</h3>
+          <p>این پروفایل برای تمامی مدل‌های آیفون با iOS به‌روز طراحی شده و با تمام اپراتورهای فهرست‌شده سازگار است.</p>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+            </svg>
+          </div>
+          <h3>حریم خصوصی</h3>
+          <p>پروفایل به‌طور کامل در مرورگر شما ساخته می‌شود. هیچ اطلاعاتی به سرور ارسال یا ذخیره نمی‌شود.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p class="credit">طراحی و توسعه پروژه: <a href="https://github.com/miladtahanian" target="_blank" rel="noopener">میلاد طحانیان</a></p>
+      <p class="disclaimer">این ابزار به‌صورت مستقل ساخته شده و هیچ ارتباطی با اپراتورهای یادشده یا اپل ندارد.</p>
+    </footer>
+  </main>
+
+  <script>
+    const configForm = document.getElementById('config-form');
+
+    function generateUniqueUUID() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const apnSelect = document.getElementById('apn');
+      const apn = apnSelect.value;
+      const carrierName = apnSelect.options[apnSelect.selectedIndex].text;
+
+      const configPlist = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>PayloadDescription</key>
+            <string>Configures APN settings</string>
+            <key>PayloadDisplayName</key>
+            <string>${carrierName} APN</string>
+            <key>PayloadIdentifier</key>
+            <string>com.example.${apn}.apn</string>
+            <key>PayloadOrganization</key>
+            <string>${carrierName}</string>
+            <key>PayloadType</key>
+            <string>com.apple.cellular</string>
+            <key>PayloadUUID</key>
+            <string>${generateUniqueUUID()}</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>APNs</key>
+            <array>
+                <dict>
+                    <key>Name</key>
+                    <string>${carrierName}</string>
+                    <key>APN</key>
+                    <string>${apn}</string>
+                </dict>
+            </array>
+        </dict>
+    </array>
+    <key>PayloadDisplayName</key>
+    <string>${carrierName} APN Configuration</string>
+    <key>PayloadIdentifier</key>
+    <string>com.example.${apn}</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>${generateUniqueUUID()}</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>
+`;
+
+      const configBlob = new Blob([configPlist], { type: 'application/xml' });
+      const downloadLink = document.createElement('a');
+      downloadLink.href = URL.createObjectURL(configBlob);
+      downloadLink.download = `${carrierName.replace(/\s+/g, '_')}_APN.mobileconfig`;
+      downloadLink.click();
+      setTimeout(() => {
+          URL.revokeObjectURL(downloadLink.href);
+      }, 1000);
+
+      const feedback = document.getElementById('feedback');
+      if (feedback) {
+        feedback.classList.add('show');
+        clearTimeout(feedback._hideTimer);
+        feedback._hideTimer = setTimeout(() => feedback.classList.remove('show'), 4000);
+      }
+    }
+
+    configForm.addEventListener('submit', handleFormSubmit);
+  </script>
+</body>
+</html>
