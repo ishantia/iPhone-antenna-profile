@@ -712,6 +712,15 @@
         return fallbackUUID();
       }
 
+      function escapeXml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
       function handleFormSubmit(event) {
         event.preventDefault();
 
@@ -729,11 +738,11 @@
             <key>PayloadDescription</key>
             <string>Configures APN settings</string>
             <key>PayloadDisplayName</key>
-            <string>${carrierName} APN</string>
+            <string>${escapeXml(carrierName)} APN</string>
             <key>PayloadIdentifier</key>
-            <string>com.ishantia.apn.${apn}</string>
+            <string>com.ishantia.apn.${escapeXml(apn)}</string>
             <key>PayloadOrganization</key>
-            <string>${carrierName}</string>
+            <string>${escapeXml(carrierName)}</string>
             <key>PayloadType</key>
             <string>com.apple.cellular</string>
             <key>PayloadUUID</key>
@@ -744,9 +753,7 @@
             <array>
                 <dict>
                     <key>Name</key>
-                    <string>${carrierName}</string>
-                    <key>APN</key>
-                    <string>${apn}</string>
+                    <string>${escapeXml(apn)}</string>
                     <key>AuthenticationType</key>
                     <string>PAP</string>
                     <key>AllowedProtocolMask</key>
@@ -764,7 +771,7 @@
             <key>AttachAPN</key>
             <dict>
                 <key>Name</key>
-                <string>${carrierName}</string>
+                <string>${escapeXml(apn)}</string>
                 <key>AllowedProtocolMask</key>
                 <integer>3</integer>
                 <key>AuthenticationType</key>
@@ -773,9 +780,9 @@
         </dict>
     </array>
     <key>PayloadDisplayName</key>
-    <string>${carrierName} APN Configuration</string>
+    <string>${escapeXml(carrierName)} APN Configuration</string>
     <key>PayloadIdentifier</key>
-    <string>com.ishantia.apn.${apn}.profile</string>
+    <string>com.ishantia.apn.${escapeXml(apn)}.profile</string>
     <key>PayloadRemovalDisallowed</key>
     <false/>
     <key>PayloadType</key>
